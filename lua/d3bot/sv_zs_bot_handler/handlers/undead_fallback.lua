@@ -2,7 +2,8 @@ D3bot.Handlers.Undead_Fallback = {}
 HANDLER = D3bot.Handlers.Undead_Fallback
 
 -- HANDLER.ZombieClasses = {}
-HANDLER.Team = 3 --TEAM_UNDEAD
+local TEAM_UNDEAD = 3 -- TODO: Create a function for the selection
+HANDLER.Team = {[TEAM_UNDEAD] = true}
 
 HANDLER.UpdateBotCmdFunction = function(bot, cmd)
 	cmd:ClearButtons()
@@ -25,6 +26,7 @@ HANDLER.UpdateBotCmdFunction = function(bot, cmd)
 		end
 	end
 	
+	bot:SetEyeAngles(aimAngle)
 	cmd:SetViewAngles(aimAngle)
 	cmd:SetForwardMove(forwardSpeed)
 	cmd:SetButtons(buttons)
